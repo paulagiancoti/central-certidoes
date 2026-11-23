@@ -31,7 +31,7 @@ Quem mantém a Central inclui as contribuições de tempos em tempos no arquivo 
 
 ## Para quem mantém
 
-Os dados ficam na pasta `fonte/`:
+Os arquivos que montam a página:
 
 | Arquivo | O que é |
 |---|---|
@@ -40,7 +40,7 @@ Os dados ficam na pasta `fonte/`:
 | `municipios-ibge.json` | Municípios por estado (IBGE) |
 | `montar.py` | Junta tudo no `index.html` |
 
-Depois de mudar algo em `fonte/`, rode `python fonte/montar.py` e publique o `index.html` novo.
+Depois de mudar algum desses arquivos, rode `python montar.py` e publique o `index.html` novo.
 
 Para incluir uma prefeitura, acrescente uma linha em `PREF` no `template.html`, com a cidade em maiúsculas e sem acento:
 
