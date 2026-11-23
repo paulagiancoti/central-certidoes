@@ -1,15 +1,15 @@
 """Monta o index.html a partir do modelo e dos dados.
 
-Uso (na pasta raiz do repositório):
-    python fonte/montar.py
+Uso (na pasta do repositório):
+    python montar.py
 
-Junta fonte/template.html + fonte/fornecedores.json + fonte/municipios-ibge.json
+Junta template.html + fornecedores.json + municipios-ibge.json
 em um único index.html, que funciona sozinho (online ou baixado no computador).
 """
 from pathlib import Path
 
-raiz = Path(__file__).resolve().parent.parent
-fonte = raiz / "fonte"
+raiz = Path(__file__).resolve().parent
+fonte = raiz
 
 modelo = (fonte / "template.html").read_text(encoding="utf-8")
 fornecedores = (fonte / "fornecedores.json").read_text(encoding="utf-8").strip()
