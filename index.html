@@ -6,166 +6,191 @@
 <title>Central de Certidões</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#f4f6f8;--card:#fff;--ink:#1c2430;--muted:#5b6675;--line:#dfe4ea;--brand:#1f5fa8;--brand-d:#174a84;--ok:#1d7a46;--ok-bg:#e7f5ec;--warn:#a15c00;--warn-bg:#fff4e2;--err:#b3261e;--alt:#5a3e9e}
+  :root{--bg:#f1f4f7;--card:#fff;--ink:#1c2430;--muted:#5b6675;--line:#dbe1e8;--brand:#1f5fa8;--brand-d:#174a84;--ok:#1d7a46;--ok-bg:#e7f5ec;--warn:#a15c00;--warn-bg:#fff4e2;--err:#b3261e;--alt:#5a3e9e}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;font-size:17px;line-height:1.45}
-  .wrap{max-width:900px;margin:0 auto;padding:28px 18px 60px}
-  h1{font-size:28px;margin:0 0 4px}
-  .sub{color:var(--muted);margin:0 0 22px}
-  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
-  .step-title{font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--brand);margin:0 0 12px}
-  label{display:block;font-weight:600;margin-bottom:6px}
-  input[type=text],select,textarea{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;font-size:16px;line-height:1.35}
+  .wrap{max-width:1400px;margin:0 auto;padding:8px 16px 12px}
+  /* topo */
+  .top{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+  .top h1{font-size:20px;margin:0;white-space:nowrap;color:var(--brand)}
+  .busca{flex:1}
+  input[type=text],select,textarea{width:100%;font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
   input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand)}
-  #busca{font-size:20px}
+  input:disabled{background:#f3f5f7}
+  #busca{font-size:18px;padding:10px 14px;border-color:#9fb6d3}
   .sugg{position:relative}
-  .sugg ul{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:2px solid var(--brand);border-radius:10px;max-height:340px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.12)}
-  .sugg li{padding:10px 12px;border-radius:8px;cursor:pointer}
+  .sugg ul{position:absolute;z-index:30;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:2px solid var(--brand);border-radius:10px;max-height:360px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+  .sugg li{padding:9px 12px;border-radius:8px;cursor:pointer}
   .sugg li:hover,.sugg li.sel{background:#eaf1fa}
   .sugg li small{display:block;color:var(--muted);font-size:13px}
-  .empresa{margin-top:16px;padding:16px;border-radius:12px;background:#f7f9fb;border:1px solid var(--line);display:none}
-  .empresa.show{display:block}
-  .empresa .nome{font-size:19px;font-weight:700}
-  .empresa .meta{color:var(--muted);font-size:14px}
-  .grid{display:grid;grid-template-columns:220px 110px 1fr;gap:12px;margin-top:14px}
-  .grid input,.grid select{font-size:17px;padding:10px 12px}
-  .msg{margin-top:8px;font-size:15px;min-height:20px}
-  .msg.ok{color:var(--ok)} .msg.err{color:var(--err)} .msg.warn{color:var(--warn)}
-  .hint{font-size:14px;color:var(--muted);margin-top:6px}
-  .savebar{display:none;margin-top:12px;padding:12px;border-radius:10px;background:var(--warn-bg);border:1px solid #f1d6a6;font-size:15px;align-items:center;gap:12px;flex-wrap:wrap}
+  /* faixa da empresa */
+  .strip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;display:grid;grid-template-columns:minmax(220px,1.4fr) 200px 90px minmax(170px,1fr) auto;gap:6px 12px;align-items:start;margin-bottom:6px}
+  .strip label{display:block;font-weight:600;font-size:13px;color:var(--muted);margin-bottom:2px}
+  .empinfo{align-self:center;min-width:0}
+  .nome{font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .nome.vazio{color:var(--muted);font-weight:600}
+  .meta{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .copybtns{display:flex;flex-direction:column;gap:4px;align-self:center}
+  .msg{font-size:13px;min-height:0;margin-top:2px}
+  .msg:empty{display:none}
+  .msg.ok{color:var(--ok)} .msg.err{color:var(--err)} .msg.warn{color:var(--warn);font-weight:600}
+  .savebar{display:none;margin-top:4px;padding:4px 8px;border-radius:8px;background:var(--warn-bg);border:1px solid #f1d6a6;font-size:13px;align-items:center;gap:6px}
   .savebar.show{display:flex}
-  .progress{display:flex;align-items:center;gap:12px;margin:0 0 14px}
-  .bar{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+  .savebar #nomeNovoWrap{flex:1;min-width:0}
+  .savebar input{padding:3px 7px;font-size:13px;border-width:1px}
+  .savebar .btn{flex:none}
+  /* certidões */
+  .certhead{display:flex;align-items:center;gap:16px;margin:2px 0 6px;flex-wrap:wrap}
+  .certhead h2{font-size:16px;margin:0;text-transform:uppercase;letter-spacing:.04em;color:var(--brand)}
+  .legend{display:flex;gap:12px;font-size:13px;color:var(--muted)}
+  .legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--brand)}
+  .legend span.a::before{background:var(--alt)}
+  .progress{display:flex;align-items:center;gap:10px;flex:1;min-width:200px;max-width:420px;margin-left:auto}
+  .bar{flex:1;height:9px;background:var(--line);border-radius:99px;overflow:hidden}
   .bar>i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
-  .count{font-weight:700;white-space:nowrap}
-  .cert{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:16px;border:2px solid var(--line);border-radius:12px;margin-bottom:12px;background:#fff}
+  .count{font-weight:700;white-space:nowrap;font-size:14px}
+  .aviso-trava{display:none;background:#eaf1fa;color:var(--brand-d);border-radius:8px;padding:3px 10px;font-size:14px;font-weight:600}
+  .locked .aviso-trava{display:block}
+  .locked .legend,.locked .progress{display:none}
+  .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .cert{display:flex;flex-direction:column;gap:4px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:#fff}
   .cert.done{background:var(--ok-bg);border-color:#b8e0c8}
-  .num{width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px}
+  .ch{display:flex;align-items:center;gap:8px}
+  .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
   .cert.done .num{background:var(--ok)}
-  .cert.extra .num{background:#8a94a3;font-size:16px}
-  .cert h3{margin:0;font-size:18px}
-  .cert p{margin:3px 0 0;font-size:14px;color:var(--muted)}
-  .actions{display:flex;flex-direction:column;gap:8px;min-width:190px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:600;font-size:15px;padding:10px 14px;border-radius:10px;border:0;cursor:pointer;text-decoration:none;background:var(--brand);color:#fff;white-space:nowrap}
+  .cert.extra .num{background:#8a94a3}
+  .cert h3{margin:0;font-size:16px;line-height:1.2}
+  .cert p{margin:0;font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cert .falta{color:var(--warn);font-weight:600}
+  .cextra{font-size:12.5px}
+  .cextra.aviso{color:var(--warn);font-weight:600}
+  .cextra .linha{display:flex;gap:4px}
+  .cextra input{padding:4px 7px;font-size:12.5px;border-width:1px}
+  .actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+  .actions .btn{flex:1}
+  .rodape{display:flex;align-items:center;justify-content:space-between}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:600;font-size:14px;padding:8px 12px;border-radius:9px;border:0;cursor:pointer;text-decoration:none;background:var(--brand);color:#fff;white-space:nowrap}
   .btn:hover{background:var(--brand-d)}
   .btn.auth{background:var(--alt)} .btn.auth:hover{background:#47307f}
-  .btn.light{background:#eef2f6;color:var(--ink)} .btn.light:hover{background:#e1e7ee}
-  .btn.small{font-size:14px;padding:8px 12px}
-  .btn.disabled{background:#c5ccd5;pointer-events:none}
-  .chk{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;justify-content:center;user-select:none}
-  .chk input{width:22px;height:22px;accent-color:var(--ok);cursor:pointer}
-  .prefsave{grid-column:2/-1;display:flex;gap:8px;margin-top:-4px}
-  .prefsave input{font-size:14px;padding:8px 10px}
+  .btn.light{background:#e8edf3;color:var(--ink)} .btn.light:hover{background:#dbe2ea}
+  .btn.small{font-size:13px;padding:5px 10px}
+  .btn.tiny{font-size:12px;padding:4px 8px}
+  .btn.disabled{background:#c5ccd5;color:#fff;pointer-events:none}
+  .btn.big{font-size:15px;padding:10px 16px}
+  .chk{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;user-select:none}
+  .chk input{width:19px;height:19px;accent-color:var(--ok);cursor:pointer}
   .locked .cert .btn{pointer-events:none;background:#c5ccd5}
-  .locked .cert{opacity:.55}
-  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:-4px 0 14px}
-  .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--brand)}
-  .legend span.a::before{background:var(--alt)}
-  details summary{cursor:pointer;font-weight:700;color:var(--brand);font-size:15px;text-transform:uppercase;letter-spacing:.04em}
-  details[open] summary{margin-bottom:12px}
-  .tip{background:var(--warn-bg);border:1px solid #f1d6a6;color:#5a3a00;border-radius:12px;padding:14px 16px;font-size:15px}
-  .tip b{color:var(--warn)}
-  ol.help{margin:6px 0 0;padding-left:20px} ol.help li{margin:4px 0}
-  .badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#eaf1fa;color:var(--brand);margin-left:6px;vertical-align:2px}
+  .locked .cert{opacity:.6}
+  .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:#eaf1fa;color:var(--brand);margin-left:6px;vertical-align:2px}
   .badge.mei{background:#fdecd0;color:var(--warn)}
-  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:#1c2430;color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;opacity:0;transition:all .25s;pointer-events:none;max-width:90vw;text-align:center;z-index:20}
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /* barra de baixo */
+  .bottom{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+  .bottom .spacer{flex:1}
+  .tog{font:inherit;font-weight:700;font-size:15px;padding:10px 16px;border-radius:9px;border:2px solid var(--brand);background:#fff;color:var(--brand);cursor:pointer}
+  .tog:hover{background:#eaf1fa}
+  .tog.on{background:var(--brand);color:#fff}
+  .tog.sec{border-color:var(--line);color:var(--muted);font-weight:600;font-size:14px;padding:8px 12px}
+  .tog.sec.on{background:#e8edf3;color:var(--ink)}
+  .tog .badge{vertical-align:1px}
+  .panel{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .panel h2{font-size:16px;margin:0 0 10px;color:var(--brand);text-transform:uppercase;letter-spacing:.04em}
+  .panel .hint{font-size:14px;color:var(--muted)}
+  ol.help{margin:0;padding-left:20px;font-size:15px} ol.help li{margin:5px 0}
   .row-btns{display:flex;gap:10px;flex-wrap:wrap}
-  @media (max-width:700px){
-    .cert{grid-template-columns:38px 1fr}
-    .actions{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}
-    .actions .btn{flex:1}
-    .grid{grid-template-columns:1fr}
-    .prefsave{grid-column:1/-1}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:#1c2430;color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;opacity:0;transition:all .25s;pointer-events:none;max-width:90vw;text-align:center;z-index:40}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (max-width:1100px){
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .strip{grid-template-columns:1fr 1fr}
+    .empinfo,.copybtns{grid-column:1/-1}
+    .copybtns{flex-direction:row}
+  }
+  @media (max-width:600px){
+    .cards{grid-template-columns:1fr}
+    .top{flex-direction:column;align-items:stretch}
+    .strip{grid-template-columns:1fr}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Central de Certidões</h1>
-  <p class="sub">Escolha a empresa e emita ou autentique as certidões clicando nos botões de cima para baixo.</p>
-
-  <div class="box">
-    <p class="step-title">1. Empresa</p>
-    <label for="busca">Digite o nome ou o CNPJ</label>
-    <div class="sugg">
-      <input type="text" id="busca" placeholder="Nome da empresa ou CNPJ" autocomplete="off">
+  <header class="top">
+    <h1>Central de Certidões</h1>
+    <div class="sugg busca">
+      <input type="text" id="busca" placeholder="🔍  Digite aqui o nome da empresa ou o CNPJ" autocomplete="off">
       <ul id="lista" hidden></ul>
     </div>
-    <div id="buscaMsg" class="msg"></div>
+  </header>
 
-    <div class="empresa" id="empresa">
-      <div class="nome" id="empNome"></div>
-      <div class="meta" id="empMeta"></div>
-      <div class="grid">
-        <div><label for="cnpj">CNPJ</label><input type="text" id="cnpj" maxlength="18" autocomplete="off"></div>
-        <div><label for="uf">Estado</label><select id="uf"><option value="">—</option></select></div>
-        <div><label for="cidade">Cidade</label><input type="text" id="cidade" list="cidades" autocomplete="off" placeholder="Escolha o estado primeiro" disabled><datalist id="cidades"></datalist><div id="cidMsg" class="msg" style="margin-top:4px"></div></div>
-      </div>
-      <div id="cnpjMsg" class="msg"></div>
-      <div class="row-btns" style="margin-top:8px">
-        <button class="btn small" id="copNum">Copiar CNPJ só números</button>
-        <button class="btn small light" id="copFmt">Copiar com pontos e barra</button>
-      </div>
-      <p class="hint">Escolha primeiro o <b>estado</b>: a cidade só aceita municípios daquele estado (lista oficial do IBGE). A cidade e o estado vêm da nossa lista. Se a empresa mudou de endereço, é só corrigir aqui. Na dúvida, confira no <b>Cartão CNPJ</b> (botão 1).</p>
+  <section class="strip" id="empresa">
+    <div class="empinfo">
+      <div class="nome vazio" id="empNome">Nenhuma empresa escolhida</div>
+      <div class="meta" id="empMeta">Digite o nome ou o CNPJ no campo acima</div>
+      <div id="buscaMsg" class="msg"></div>
       <div class="savebar" id="savebar">
         <span id="saveTxt"></span>
-        <label class="chk" style="justify-content:flex-start;font-weight:500" id="nomeNovoWrap" hidden>Nome: <input type="text" id="nomeNovo" style="width:260px;padding:6px 10px;font-size:15px"></label>
+        <span id="nomeNovoWrap" hidden><input type="text" id="nomeNovo" placeholder="Nome da empresa"></span>
         <button class="btn small" id="salvar">Salvar na lista</button>
       </div>
     </div>
-  </div>
-
-  <div class="box" id="certBox">
-    <p class="step-title">2. Certidões principais</p>
-    <div class="legend"><span>Emitir</span><span class="a">Autenticar (conferir certidão recebida)</span></div>
-    <div class="progress"><div class="bar"><i id="barFill"></i></div><span class="count" id="count">0 de 8</span></div>
-    <div id="certs"></div>
-    <p class="hint">Ao clicar em qualquer botão, o CNPJ é copiado <b>só com números</b> (sem pontos, barra e traço), que é o formato aceito por todos os sites, inclusive o do FGTS. No site, clique no campo do CNPJ, aperte <b>Ctrl + V</b>, resolva o "não sou robô" e salve o PDF.</p>
-  </div>
-
-  <div class="box" id="extraBox">
-    <details id="extrasDet">
-      <summary>3. Outros documentos e cadastros</summary>
-      <div id="extras"></div>
-    </details>
-  </div>
-
-  <div class="box">
-    <p class="step-title">4. Terminou?</p>
-    <div class="row-btns">
-      <button class="btn" id="novo">Começar outra empresa</button>
-      <button class="btn light" id="copiarCnpj">Copiar CNPJ só números</button>
+    <div><label for="cnpj">CNPJ</label><input type="text" id="cnpj" maxlength="18" autocomplete="off"><div id="cnpjMsg" class="msg"></div></div>
+    <div><label for="uf">Estado</label><select id="uf"><option value="">—</option></select></div>
+    <div><label for="cidade">Cidade</label><input type="text" id="cidade" list="cidades" autocomplete="off" placeholder="Escolha o estado primeiro" disabled><datalist id="cidades"></datalist><div id="cidMsg" class="msg"></div></div>
+    <div class="copybtns">
+      <button class="btn small" id="copNum">Copiar CNPJ só números</button>
+      <button class="btn small light" id="copFmt">Copiar com pontos e barra</button>
     </div>
-  </div>
+  </section>
 
-  <div class="tip">
-    <b>Dicas rápidas</b>
+  <section id="certBox">
+    <div class="certhead">
+      <h2>Certidões principais</h2>
+      <div class="legend"><span>Emitir</span><span class="a">Autenticar</span></div>
+      <div class="progress"><div class="bar"><i id="barFill"></i></div><span class="count" id="count">0 de 8</span></div>
+      <div class="aviso-trava">👆 Primeiro escolha a empresa lá em cima. O CNPJ vai copiado: no site, aperte Ctrl + V.</div>
+    </div>
+    <div id="certs" class="cards"></div>
+  </section>
+
+  <nav class="bottom">
+    <button class="tog" data-p="outros" id="togOutros">▸ Outros documentos</button>
+    <button class="btn big" id="novo">✓ Terminou? Começar outra empresa</button>
+    <span class="spacer"></span>
+    <button class="tog sec" data-p="ajuda">Ajuda</button>
+    <button class="tog sec" data-p="compart">Compartilhar alterações</button>
+  </nav>
+
+  <section class="panel" id="p-outros" hidden>
+    <h2>Outros documentos e cadastros</h2>
+    <div id="extraBox"><div id="extras" class="cards"></div></div>
+  </section>
+
+  <section class="panel" id="p-ajuda" hidden>
+    <h2>Ajuda</h2>
     <ol class="help">
-      <li><b>Federal:</b> se o site disser que já existe certidão válida, use a opção <b>"Segunda via"</b>. Para autenticar, use "Confirmar autenticidade" no mesmo site.</li>
-      <li><b>FGTS:</b> depois de consultar, clique em "Obtenha o Certificado de Regularidade do FGTS".</li>
-      <li><b>Trabalhista:</b> se o botão não funcionar, aceite os cookies e recarregue a página (F5).</li>
-      <li><b>Municipal:</b> quando a cidade não tem link salvo, o botão busca no Google. Abra o resultado da <b>prefeitura</b>. Achou a página certa? Cole o endereço no campo do cartão e clique em <b>Salvar link</b>. Da próxima vez ele abre direto.</li>
-      <li><b>Junta Comercial:</b> os estados dos nossos fornecedores abrem direto na página de autenticação. Para os demais estados, o botão abre uma busca no Google.</li>
-      <li>Para salvar uma página como PDF: <b>Ctrl + P</b> → Destino: "Salvar como PDF".</li>
+      <li>Digite o nome ou o CNPJ da empresa no campo lá em cima e escolha na lista.</li>
+      <li>Clique nos botões das certidões, um de cada vez. O CNPJ já vai copiado <b>só com números</b>. No site, clique no campo do CNPJ e aperte <b>Ctrl + V</b>.</li>
+      <li>Resolva o "não sou robô", emita a certidão e salve. Para salvar uma página como PDF: <b>Ctrl + P</b> → Destino: "Salvar como PDF".</li>
+      <li>Marque <b>Feito</b> em cada certidão emitida. Quando terminar, clique em <b>Começar outra empresa</b>.</li>
+      <li><b>Municipal:</b> quando a cidade não tem link salvo, o botão busca no Google. Abra o resultado da <b>prefeitura</b>. Achou a página certa? Cole o endereço no cartão e clique em <b>Salvar</b>. Da próxima vez ele abre direto.</li>
+      <li><b>Empresa mudou de cidade?</b> Escolha o estado, depois a cidade, e clique em <b>Salvar na lista</b>. Na dúvida, confira o endereço no Cartão CNPJ (cartão 1).</li>
     </ol>
-  </div>
+  </section>
 
-  <div class="box" style="margin-top:18px">
-    <details>
-      <summary>Compartilhar alterações com colegas</summary>
-      <p class="hint" style="margin-top:0">As empresas e links que você salva ficam guardados <b>só neste computador</b>. Para passar para um colega: clique em <b>Copiar minhas alterações</b>, envie o texto (e-mail, WhatsApp) e ele cola no campo abaixo e clica em <b>Importar</b>.</p>
-      <div class="row-btns" style="margin-bottom:10px">
-        <button class="btn small light" id="exportar">Copiar minhas alterações</button>
-      </div>
-      <textarea id="importTxt" rows="3" placeholder="Cole aqui o texto recebido de um colega"></textarea>
-      <div class="row-btns" style="margin-top:10px">
-        <button class="btn small" id="importar">Importar</button>
-        <button class="btn small light" id="limpar">Apagar minhas alterações</button>
-      </div>
-      <div id="impMsg" class="msg"></div>
-    </details>
-  </div>
+  <section class="panel" id="p-compart" hidden>
+    <h2>Compartilhar alterações com colegas</h2>
+    <p class="hint" style="margin-top:0">As empresas e links que você salva ficam guardados <b>só neste computador</b>. Para passar para um colega: clique em <b>Copiar minhas alterações</b>, envie o texto (e-mail, WhatsApp) e ele cola no campo abaixo e clica em <b>Importar</b>.</p>
+    <div class="row-btns" style="margin-bottom:10px">
+      <button class="btn small light" id="exportar">Copiar minhas alterações</button>
+    </div>
+    <textarea id="importTxt" rows="3" placeholder="Cole aqui o texto recebido de um colega"></textarea>
+    <div class="row-btns" style="margin-top:10px">
+      <button class="btn small" id="importar">Importar</button>
+      <button class="btn small light" id="limpar">Apagar minhas alterações</button>
+    </div>
+    <div id="impMsg" class="msg"></div>
+  </section>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -246,20 +271,20 @@ const PREF = {
 const g = q => "https://www.google.com/search?q="+encodeURIComponent(q);
 
 const CERTS = [
-  {id:"cnpj", t:"Cartão CNPJ", d:"Receita Federal · Comprovante de Inscrição e Situação Cadastral",
+  {id:"cnpj", t:"Cartão CNPJ", d:"Receita Federal · comprovante de inscrição e endereço",
    e:c=>"https://solucoes.receita.fazenda.gov.br/Servicos/cnpjreva/Cnpjreva_Solicitacao.asp?cnpj="+c},
-  {id:"fed", t:"CND Federal (União)", d:"Receita Federal / PGFN · emitir e confirmar autenticidade no mesmo site",
+  {id:"fed", t:"CND Federal (União)", d:"Já tem certidão válida? Use \"Segunda via\". Autenticar: \"Confirmar autenticidade\"",
    e:()=>"https://servicos.receitafederal.gov.br/servico/certidoes/#/home/cnpj"},
   {id:"est", t:"CND Estadual", d:"Secretaria da Fazenda do estado da empresa", need:"uf",
    e:(c,uf)=>uf?SEFAZ[uf]:null},
   {id:"mun", t:"CND Municipal", d:"Prefeitura da cidade da empresa", need:"cidade", mun:true},
-  {id:"fgts", t:"FGTS (CRF)", d:"Caixa · emitir e autenticar no mesmo site · aceita só números (o botão já copia assim)",
+  {id:"fgts", t:"FGTS (CRF)", d:"Depois de consultar, clique em \"Obtenha o Certificado\"",
    e:()=>"https://consulta-crf.caixa.gov.br/consultacrf/pages/consultaEmpregador.jsf"},
-  {id:"trab", t:"CND Trabalhista (CNDT)", d:"Tribunal Superior do Trabalho",
+  {id:"trab", t:"CND Trabalhista", d:"TST · não abriu? Aceite os cookies e aperte F5",
    e:()=>"https://cndt-certidao.tst.jus.br/inicio.faces", a:()=>"https://www.tst.jus.br/certidao1"},
-  {id:"cgu", t:"CGU · Certidão", d:"Controladoria-Geral da União · emitir e validar no mesmo site",
+  {id:"cgu", t:"CGU", d:"Controladoria-Geral da União · emitir e validar no mesmo site",
    e:()=>"https://certidoes.cgu.gov.br/"},
-  {id:"tcu", t:"TCU · Certidão de licitante", d:"Tribunal de Contas da União · certidão consolidada",
+  {id:"tcu", t:"TCU", d:"Tribunal de Contas da União · certidão consolidada",
    e:()=>"https://certidoes-apf.apps.tcu.gov.br/"}
 ];
 
@@ -268,7 +293,7 @@ const EXTRAS = [
   {id:"ceis", t:"CEIS", d:"Cadastro Nacional de Empresas Inidôneas e Suspensas · CGU", e:()=>"https://www.portaltransparencia.gov.br/sancoes/ceis"},
   {id:"cnep", t:"CNEP", d:"Cadastro Nacional de Empresas Punidas · CGU", e:()=>"https://www.portaltransparencia.gov.br/sancoes/cnep"},
   {id:"sicaf", t:"Compras.gov.br (SICAF)", d:"Situação do fornecedor no SICAF", e:()=>"https://www.comprasnet.gov.br/seguro/loginPortalUASG.asp"},
-  {id:"alvara", t:"Alvará / Licenciamento (JUCEMG)", d:"Consulta de licenciamento de empresas de MG", e:()=>"https://portalservicos.jucemg.mg.gov.br/licenciamento-web/pages/licenciamento/consultarLicenciamentoEmpresa.jsf"},
+  {id:"alvara", t:"Alvará (JUCEMG)", d:"Consulta de licenciamento de empresas de MG", e:()=>"https://portalservicos.jucemg.mg.gov.br/licenciamento-web/pages/licenciamento/consultarLicenciamentoEmpresa.jsf"},
   {id:"afe", t:"AFE · Anvisa", d:"Autorização de Funcionamento (empresas de saúde, medicamentos, saneantes)", e:()=>"https://consultas.anvisa.gov.br/#/empresas/empresas/"},
   {id:"ccmei", t:"CCMEI", d:"Certificado do Microempreendedor Individual · só para MEI", mei:true, e:()=>"https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/servicos-para-mei/emissao-de-comprovante-ccmei"},
   {id:"cagef", t:"CRC · CAGEF (MG)", d:"Cadastro Geral de Fornecedores do Estado de Minas Gerais", e:()=>"https://www.cagef.mg.gov.br/fornecedor-web/br/gov/prodemge/seplag/fornecedor/publico/index.zul"}
@@ -323,7 +348,7 @@ function fillCidades(){
 function validaCidade(final){
   const m=$("#cidMsg"),uf=elUf.value,v=elCid.value.trim();
   if(!uf||!v){m.textContent="";m.className="msg";return}
-  if(cidadeOk()){m.textContent="✓";m.className="msg ok"}
+  if(cidadeOk()){m.textContent="✓";m.className="msg ok";if(!atual)$("#buscaMsg").textContent=""}
   else if(final===false){m.textContent="";m.className="msg"}
   else{m.textContent="✗ Não existe cidade com esse nome em "+uf+". Escolha da lista.";m.className="msg err"}
 }
@@ -358,7 +383,7 @@ function escolher(e){
 function novaPorCnpj(c){
   atual=null;done={};
   elCnpj.value=fmt(c);setCidade("","");
-  $("#buscaMsg").textContent="Empresa nova: não está na lista. Preencha estado e cidade (veja no Cartão CNPJ, botão 1).";
+  $("#buscaMsg").textContent="Preencha estado e cidade (veja no Cartão CNPJ, cartão 1).";
   $("#buscaMsg").className="msg warn";
   mostrarEmpresa();
 }
@@ -382,7 +407,7 @@ elBusca.addEventListener("blur",()=>setTimeout(()=>elLista.hidden=true,150));
 
 // ================= EMPRESA =================
 function mostrarEmpresa(){
-  $("#empresa").classList.add("show");
+  $("#empNome").classList.remove("vazio");
   const e=atual;
   if(e){
     $("#empNome").innerHTML=esc(e.n||e.alt)+(ehMEI(e.n)?'<span class="badge mei">MEI</span>':"");
@@ -405,10 +430,10 @@ function checaSalvar(){
   const uf=elUf.value,cid=sem(elCid.value);
   if(!atual){
     sb.classList.add("show");$("#nomeNovoWrap").hidden=false;
-    $("#saveTxt").textContent="Quer guardar esta empresa para as próximas vezes?";
+    $("#saveTxt").textContent="Guardar?";
   }else if(uf!==(atual.uf||"")||cid!==sem(atual.m)){
     sb.classList.add("show");$("#nomeNovoWrap").hidden=true;
-    $("#saveTxt").textContent="Você mudou a cidade ou o estado. Salvar a mudança na lista?";
+    $("#saveTxt").textContent="Você mudou a cidade ou o estado.";
   }else sb.classList.remove("show");
 }
 elCnpj.addEventListener("input",()=>{
@@ -440,35 +465,35 @@ function btn(url,label,cls){return url?`<a class="btn ${cls||""}" href="${esc(ur
 
 function render(){
   const c=cnpjAtual(),uf=elUf.value,cid=canon(uf,elCid.value)||"";
-  $("#certBox").classList.toggle("locked",!c);$("#extraBox").classList.toggle("locked",!c);
+  $("#certBox").classList.toggle("locked",!c);$("#p-outros").classList.toggle("locked",!c);
   const box=$("#certs");box.innerHTML="";
   CERTS.forEach((k,i)=>{
     let falta="",acts="",extra="";
     if(k.mun){
-      if(!cid||!uf){falta=" — preencha estado e cidade acima";acts=btn(null,"Emitir / Autenticar ↗")}
+      if(!cid||!uf){falta=c?"Preencha estado e cidade lá em cima":"";acts=btn(null,"Emitir / Autenticar ↗")}
       else{
         const L=prefLinks();
         if(L){
           acts=btn(L.e,L.el||(L.a?"Emitir ↗":"Emitir / Autenticar ↗"))+(L.a?btn(L.a,L.al||"Autenticar ↗","auth"):"")+(L.extras||[]).map(x=>btn(x[1],x[0],x[2])).join("");
-          if(L.aviso)falta="";
-          if(L.aviso)extra=`<div class="prefsave"><span class="hint" style="margin:0;color:var(--warn);font-weight:600">⚠ ${esc(L.aviso)}</span></div>`;
+          if(L.aviso)extra=`<div class="cextra aviso">⚠ ${esc(L.aviso)}</div>`;
         }
         else{
           acts=btn(g("certidão negativa de débitos municipais prefeitura "+cid+" "+uf),"Buscar no Google ↗");
-          extra=`<div class="prefsave"><input type="text" id="prefUrl" placeholder="Achou o site da prefeitura? Cole o endereço aqui"><button class="btn small light" id="prefBtn">Salvar link</button></div>`;
+          extra=`<div class="cextra"><div class="linha"><input type="text" id="prefUrl" placeholder="Achou o site? Cole o endereço aqui"><button class="btn tiny light" id="prefBtn">Salvar</button></div></div>`;
         }
-        if(local.pref[prefKey()])extra=`<div class="prefsave"><span class="hint" style="margin:0">Link salvo por você para ${esc(cid)}/${uf}.</span><button class="btn small light" id="prefDel">Remover link</button></div>`;
+        if(local.pref[prefKey()])extra=`<div class="cextra">Link salvo por você para ${esc(cid)}/${uf}. <button class="btn tiny light" id="prefDel">Remover</button></div>`;
       }
     }else{
       const e=c?k.e(c,uf,cid):null,a=k.a&&c?k.a(c):null;
-      if(c&&!e&&k.need==="uf")falta=" — escolha o estado acima";
+      if(c&&!e&&k.need==="uf")falta="Escolha o estado lá em cima";
       acts=a?btn(e,"Emitir ↗")+btn(a,"Autenticar ↗","auth"):btn(e,"Emitir / Autenticar ↗");
     }
     const div=document.createElement("div");
     div.className="cert"+(done[k.id]?" done":"");
-    div.innerHTML=`<div class="num">${done[k.id]?"✓":i+1}</div>
-      <div><h3>${k.t}</h3><p>${k.d}${falta?`<b style="color:var(--warn)">${falta}</b>`:""}</p></div>
-      <div class="actions">${acts}<label class="chk"><input type="checkbox" data-chk="${k.id}" ${done[k.id]?"checked":""}> Feito</label></div>${extra}`;
+    div.innerHTML=`<div class="ch"><span class="num">${done[k.id]?"✓":i+1}</span><h3>${k.t}</h3></div>
+      ${extra&&!falta?extra:`<p>${falta?`<span class="falta">${falta}</span>`:esc(k.d)}</p>`}
+      <div class="actions">${acts}</div>
+      <label class="chk"><input type="checkbox" data-chk="${k.id}" ${done[k.id]?"checked":""}> Feito</label>`;
     box.appendChild(div);
   });
   const n=CERTS.filter(k=>done[k.id]).length;
@@ -484,18 +509,19 @@ function renderExtras(c,uf){
     let t=k.t,d=k.d,acts;
     if(k.dyn){
       const j=JUNTAS[uf];
-      if(!j){d="Escolha o estado acima";acts=btn(null,"Autenticar ↗","auth")}
+      if(!j){d="Escolha o estado lá em cima";acts=btn(null,"Autenticar ↗","auth")}
       else if(j[2]){t+=" · "+j[0];d="Via única / autenticidade de documentos";acts=btn(j[1],"Autenticar ↗","auth")}
       else{t+=" · "+j[0];d="Busca a página de autenticação da Junta deste estado";acts=btn(g("autenticidade de documentos "+j[0]+" junta comercial"),"Buscar autenticação ↗","auth")+btn(j[1],"Site da Junta ↗","light")}
     }else acts=btn(c?k.e(c):null,"Abrir ↗");
     if(k.mei)t+=mei?' <span class="badge mei">esta empresa é MEI</span>':"";
     const div=document.createElement("div");
     div.className="cert extra"+(done["x_"+k.id]?" done":"");
-    div.innerHTML=`<div class="num">${done["x_"+k.id]?"✓":"+"}</div><div><h3>${t}</h3><p>${esc(d)}</p></div>
-      <div class="actions">${acts}<label class="chk"><input type="checkbox" data-chk="x_${k.id}" ${done["x_"+k.id]?"checked":""}> Feito</label></div>`;
+    div.innerHTML=`<div class="ch"><span class="num">${done["x_"+k.id]?"✓":"+"}</span><h3>${t}</h3></div><p>${esc(d)}</p>
+      <div class="actions">${acts}</div>
+      <label class="chk"><input type="checkbox" data-chk="x_${k.id}" ${done["x_"+k.id]?"checked":""}> Feito</label>`;
     box.appendChild(div);
   });
-  if(mei)$("#extrasDet").open=true;
+  $("#togOutros").innerHTML=(painel==="outros"?"▾":"▸")+" Outros documentos"+(mei?' <span class="badge mei">MEI: veja o CCMEI</span>':"");
 }
 
 // ================= EVENTOS GERAIS =================
@@ -516,12 +542,24 @@ document.addEventListener("click",ev=>{
   if(ev.target.id==="prefDel"){delete local.pref[prefKey()];persist();render()}
 });
 document.addEventListener("change",ev=>{const id=ev.target.dataset&&ev.target.dataset.chk;if(id){done[id]=ev.target.checked;render()}});
-$("#copiarCnpj").addEventListener("click",()=>copiar(false));
 $("#novo").addEventListener("click",()=>{
   done={};atual=null;elBusca.value="";elCnpj.value="";setCidade("","");$("#nomeNovo").value="";
-  $("#buscaMsg").textContent="";$("#empresa").classList.remove("show");$("#extrasDet").open=false;render();
+  $("#buscaMsg").textContent="";$("#cnpjMsg").textContent="";$("#savebar").classList.remove("show");
+  $("#empNome").textContent="Nenhuma empresa escolhida";$("#empNome").classList.add("vazio");$("#empMeta").textContent="Digite o nome ou o CNPJ no campo acima";
+  abrirPainel(null);render();
   window.scrollTo({top:0,behavior:"smooth"});elBusca.focus();
 });
+
+// Painéis de baixo (só um aberto por vez)
+let painel=null;
+function abrirPainel(p){
+  painel=(p&&painel!==p)?p:null;
+  ["outros","ajuda","compart"].forEach(n=>{$("#p-"+n).hidden=painel!==n});
+  document.querySelectorAll(".tog").forEach(b=>b.classList.toggle("on",b.dataset.p===painel));
+  renderExtras(cnpjAtual(),elUf.value);
+  if(painel)setTimeout(()=>$("#p-"+painel).scrollIntoView({behavior:"smooth",block:"start"}),30);
+}
+document.querySelectorAll(".tog").forEach(b=>b.addEventListener("click",()=>abrirPainel(b.dataset.p)));
 
 // Compartilhar
 $("#exportar").addEventListener("click",()=>{
